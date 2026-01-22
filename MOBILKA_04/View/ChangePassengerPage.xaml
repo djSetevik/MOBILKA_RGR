@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MOBILKA_04.Views.ChangePassengerPage"
+             Title="Редактирование пассажира">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="16">
+            <Label Text="Редактирование данных" 
+                   FontSize="24" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="{Binding PassengerId, StringFormat='ID пассажира: #{0}'}"
+               FontSize="14"
+               TextColor="Gray"
+               HorizontalOptions="Center"/>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="ФИО пассажира"/>
+                <Entry Placeholder="Введите ФИО"
+                       Text="{Binding Name}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Номер рейса"/>
+                <Entry Placeholder="Например: SU-1234"
+                       Text="{Binding FlightNumber}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Номер места"/>
+                <Entry Placeholder="Например: 12A"
+                       Text="{Binding SeatNumber}"/>
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                <CheckBox IsChecked="{Binding IsBoarded}"/>
+                <Label Text="Пассажир на борту" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <Button Text="Сохранить изменения"
+                    Command="{Binding SaveChangesCommand}"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    Margin="0,16,0,0"/>
+
+            <Button Text="Удалить пассажира"
+                    Command="{Binding DeletePassengerCommand}"
+                    BackgroundColor="#F44336"
+                    TextColor="White"/>
+
+            <Button Text="Отмена"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="Gray"
+                    TextColor="White"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

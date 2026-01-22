@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MOBILKA_04.ViewModels"
+             x:Class="MOBILKA_04.Views.MainPage"
+             Title="Список пассажиров">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainPageViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" Padding="16" RowSpacing="12">
+
+
+        <SearchBar Grid.Row="0"
+                   Placeholder="Поиск по имени, рейсу или месту..."
+                   Text="{Binding SearchPassengerString}"
+                   SearchCommand="{Binding LoadPassengersCommand}"/>
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="12">
+            <Label Text="Использовать фильтры" VerticalOptions="Center"/>
+            <Switch IsToggled="{Binding IsUsingFilter}"/>
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout Grid.Row="2" 
+                             Spacing="8"
+                             IsVisible="{Binding IsEnabledForFilters}">
+
+            <Label Text="Фильтр по регистрации:" FontAttributes="Bold"/>
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Все"
+                        Command="{Binding FilterAllCommand}"
+                        BackgroundColor="{Binding IsCompleteFilter, Converter={StaticResource NullToBoolConverter}, ConverterParameter=Gray}"
+                        Padding="12,8"
+                        CornerRadius="8"/>
+
+                <Button Text="На борту"
+                        Command="{Binding FilterBoardedCommand}"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        Padding="12,8"
+                        CornerRadius="8"/>
+
+                <Button Text="Ожидают"
+                        Command="{Binding FilterNotBoardedCommand}"
+                        BackgroundColor="#FF9800"
+                        TextColor="White"
+                        Padding="12,8"
+                        CornerRadius="8"/>
+
+                <Button Text="Сброс"
+                        Command="{Binding ResetFiltersCommand}"
+                        BackgroundColor="#9E9E9E"
+                        TextColor="White"
+                        Padding="12,8"
+                        CornerRadius="8"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Passengers}"
+                        EmptyView="Пассажиры не найдены">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,0,0,8" Padding="12" BorderColor="#E0E0E0" CornerRadius="8">
+                        <Grid ColumnDefinitions="40, *, Auto, Auto" ColumnSpacing="8">
+
+
+                            <Label Grid.Column="0" 
+                                   Text="{Binding Id, StringFormat='#{0}'}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding Name}" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold"/>
+                                <Label Text="{Binding FlightNumber, StringFormat='Рейс: {0}'}" 
+                                       FontSize="13" 
+                                       TextColor="Gray"/>
+                                <Label Text="{Binding SeatNumber, StringFormat='Место: {0}'}" 
+                                       FontSize="13" 
+                                       TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" WidthRequest="60">
+                                <CheckBox IsChecked="{Binding IsBoarded}"
+                                          CheckedChanged="OnBoardingStatusChanged"
+                                          HorizontalOptions="Center"/>
+                                <Label Text="На борту" FontSize="10" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+
+
+                            <Button Grid.Column="3"
+                                    Text="✎"
+                                    FontSize="16"
+                                    WidthRequest="50"
+                                    HeightRequest="40"
+                                    BackgroundColor="#2196F3"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainPageViewModel}}, Path=EditPassengerCommand}"
+                                    CommandParameter="{Binding .}"/>
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <ActivityIndicator Grid.Row="3" 
+                           IsRunning="{Binding IsLoading}" 
+                           IsVisible="{Binding IsLoading}"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"/>
+
+        <Button Grid.Row="4" 
+                Text="Обновить список"
+                Command="{Binding LoadPassengersCommand}"/>
+
+    </Grid>
+
+</ContentPage>

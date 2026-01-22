@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MOBILKA_04.ViewModels"
+             x:Class="MOBILKA_04.Views.AddPassengerPage"
+             Title="Добавить пассажира">
+
+    <ContentPage.BindingContext>
+        <viewmodels:AddPassengerPageViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="16">
+
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Grid.Column="0"
+                       Text="Регистрация пассажира" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"/>
+
+                <ImageButton Grid.Column="1"
+                             Source="qrscan.png"
+                             WidthRequest="50"
+                             HeightRequest="50"
+                             BackgroundColor="Transparent"
+                             Command="{Binding OpenQRScannerCommand}"
+                             ToolTipProperties.Text="Сканировать QR-код"/>
+            </Grid>
+
+            <Label Text="Или отсканируйте QR-код для автозаполнения"
+                   FontSize="12"
+                   TextColor="Gray"
+                   HorizontalOptions="Center"/>
+
+            <BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,8"/>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="ФИО пассажира"/>
+                <Entry Placeholder="Введите ФИО"
+                       Text="{Binding Name}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Номер рейса"/>
+                <Entry Placeholder="Например: SU-1234"
+                       Text="{Binding FlightNumber}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Номер места"/>
+                <Entry Placeholder="Например: 12A"
+                       Text="{Binding SeatNumber}"/>
+            </VerticalStackLayout>
+
+            <Button Text="Добавить пассажира"
+                    Command="{Binding SavePassengerCommand}"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    Margin="0,16,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
